@@ -1,0 +1,134 @@
+-- 1. Crear la BD
+CREATE DATABASE gestion_ot_db;
+USE gestion_ot_db;
+
+-- 2. Crear las Tablas
+CREATE TABLE PRESTACION (
+    id_prestacion INT PRIMARY KEY,
+    nom_prestacion VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE SERVICIO (
+    id_servicio INT PRIMARY KEY,
+    nom_servicio VARCHAR(100) NOT NULL,
+    vigencia BOOLEAN DEFAULT TRUE
+);
+
+CREATE TABLE EQUIPO (
+    id_equipo INT PRIMARY KEY,
+    nom_equipo VARCHAR(100) NOT NULL,
+    vigencia BOOLEAN DEFAULT TRUE
+);
+
+CREATE TABLE ESTADO_CLIENTE (
+    id_estado_cliente INT PRIMARY KEY,
+    nom_estado_cliente VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE PRESTACION_SERVICIO (
+    id_servicio INT,
+    id_prestacion INT,
+    PRIMARY KEY(id_servicio, id_prestacion),
+    FOREIGN KEY(id_servicio) REFERENCES SERVICIO(id_servicio),
+    FOREIGN KEY(id_prestacion) REFERENCES PRESTACION(id_prestacion)
+);
+
+CREATE TABLE PRESTACION_EQUIPO (
+    id_equipo INT,
+    id_prestacion INT,
+    PRIMARY KEY(id_equipo, id_prestacion),
+    FOREIGN KEY(id_equipo) REFERENCES EQUIPO(id_equipo),
+    FOREIGN KEY(id_prestacion) REFERENCES PRESTACION(id_prestacion)
+);
+
+CREATE TABLE CLIENTE (
+    id_cliente INT PRIMARY KEY,
+    rut_cliente VARCHAR(12) NOT NULL,
+    nom_cliente VARCHAR(100) NOT NULL,
+    apepat_cliente VARCHAR(100) NOT NULL,
+    apemat_cliente VARCHAR(100) NOT NULL,
+    correo_cliente VARCHAR(100),
+    id_estado_cliente INT,
+    FOREIGN KEY(id_estado_cliente) REFERENCES ESTADO_CLIENTE(id_estado_cliente)
+);
+
+CREATE TABLE DIRECCION (
+    id_direccion INT PRIMARY KEY AUTO_INCREMENT,
+    id_cliente INT,
+    tipo_direccion VARCHAR(50), 
+    calle VARCHAR(100),
+    nom_comuna VARCHAR(100),
+    FOREIGN KEY(id_cliente) REFERENCES CLIENTE(id_cliente)
+);
+
+CREATE TABLE ACTIVO_SERVICIO (
+    id_activo_srv INT PRIMARY KEY AUTO_INCREMENT,
+    id_cliente INT,
+    id_servicio INT,
+    FOREIGN KEY(id_cliente) REFERENCES CLIENTE(id_cliente),
+    FOREIGN KEY(id_servicio) REFERENCES SERVICIO(id_servicio)
+);
+
+CREATE TABLE ACTIVO_EQUIPO (
+    id_activo_eq INT PRIMARY KEY AUTO_INCREMENT,
+    id_cliente INT,
+    id_equipo INT,
+    FOREIGN KEY(id_cliente) REFERENCES CLIENTE(id_cliente),
+    FOREIGN KEY(id_equipo) REFERENCES EQUIPO(id_equipo)
+);
+
+CREATE TABLE OFERTA (
+    id_oferta INT PRIMARY KEY AUTO_INCREMENT,
+    nom_oferta VARCHAR(150) NOT NULL
+);
+
+CREATE TABLE PRESTACION_OFERTA (
+    id_oferta INT,
+    id_prestacion INT,
+    PRIMARY KEY(id_oferta, id_prestacion)
+);
+
+CREATE TABLE SERVICIO_OFERTA (
+    id_oferta INT,
+    id_servicio INT,
+    PRIMARY KEY(id_oferta, id_servicio)
+);
+
+CREATE TABLE EQUIPO_OFERTA (
+    id_oferta INT,
+    id_equipo INT,
+    PRIMARY KEY(id_oferta, id_equipo)
+);
+
+-- =========================================
+-- INSERTS OBLIGATORIOS (30 registros)
+-- =========================================
+INSERT INTO PRESTACION VALUES 
+(1,'Televisión'),(2,'Internet'),(3,'Telefonia'),(4,'Streaming Cine'),(5,'Nube Almacenamiento'),(6,'Seguridad Hogar'),(7,'Soporte Premium'),(8,'Gaming Pass'),(9,'Música Premium'),(10,'Control Parental'),
+(11,'IP Fija'),(12,'Asistencia Remota'),(13,'Respaldo Batería'),(14,'Antivirus'),(15,'VPN'),(16,'Canales Deporte'),(17,'Canales Infantiles'),(18,'Canales Noticias'),(19,'Canales Adultos'),(20,'Canales Documentales'),
+(21,'Televisión HD'),(22,'Televisión 4K'),(23,'Revistas Digitales'),(24,'Libros Digitales'),(25,'Telemedicina'),(26,'Asistencia Vial'),(27,'Seguro Equipos'),(28,'Alarma Monitoreada'),(29,'Cámaras IP'),(30,'Domótica');
+
+INSERT INTO SERVICIO VALUES 
+(1,'HBO Max',TRUE),(2,'Internet Fibra 100',TRUE),(3,'Internet Fibra 300',TRUE),(4,'Internet Fibra 500',TRUE),(5,'Internet Fibra 1000',TRUE),(6,'Buzón de Voz',TRUE),(7,'Llamadas Ilimitadas',TRUE),(8,'Larga Distancia',TRUE),(9,'Netflix',TRUE),(10,'Disney+',TRUE),
+(11,'Amazon Prime',TRUE),(12,'Spotify',TRUE),(13,'Apple TV',TRUE),(14,'Paramount+',TRUE),(15,'Star+',TRUE),(16,'Antivirus McAfee',TRUE),(17,'Cloud 100GB',TRUE),(18,'Cloud 1TB',TRUE),(19,'Game Pass Xbox',TRUE),(20,'PlayStation Plus',TRUE),
+(21,'Seguro Pantalla',TRUE),(22,'Cámaras Pro',TRUE),(23,'Alarma Base',TRUE),(24,'Canales Fox Sports',TRUE),(25,'Canales ESPN',TRUE),(26,'Canales HBO',TRUE),(27,'Canales Discovery',TRUE),(28,'Asistencia PC',TRUE),(29,'Medicina Online',TRUE),(30,'Revistas Zinio',TRUE);
+
+INSERT INTO EQUIPO VALUES 
+(1,'Modem Básico',TRUE),(2,'Modem Avanzado',TRUE),(3,'Modem Fibra Óptica',TRUE),(4,'Decodificador HD',TRUE),(5,'Decodificador 4K',TRUE),(6,'Decodificador IPTV',TRUE),(7,'Router WiFi 5',TRUE),(8,'Router WiFi 6',TRUE),(9,'Extensor WiFi',TRUE),(10,'Malla Mesh (2 pack)',TRUE),
+(11,'Malla Mesh (3 pack)',TRUE),(12,'Teléfono Inalámbrico',TRUE),(13,'Teléfono Fijo Base',TRUE),(14,'Cámara Interior',TRUE),(15,'Cámara Exterior',TRUE),(16,'Panel Alarma',TRUE),(17,'Sensor Movimiento',TRUE),(18,'Sensor Puerta',TRUE),(19,'Control Remoto TV',TRUE),(20,'Control Remoto Smart',TRUE),
+(21,'Cable HDMI 2.0',TRUE),(22,'Cable HDMI 2.1',TRUE),(23,'UPS 500VA',TRUE),(24,'UPS 1000VA',TRUE),(25,'Chromecast',TRUE),(26,'Roku Express',TRUE),(27,'Apple TV Box',TRUE),(28,'Cerradura Inteligente',TRUE),(29,'Enchufe Inteligente',TRUE),(30,'Ampolleta Smart',TRUE);
+
+-- ASIGNACIÓN DE PRESTACIONES A SERVICIOS Y EQUIPOS
+INSERT INTO PRESTACION_SERVICIO VALUES (1,4), (2,2), (5,2), (6,3), (9,4);
+INSERT INTO PRESTACION_EQUIPO VALUES (3,2), (5,1), (6,1), (8,2), (12,3);
+
+-- CLIENTE DE PRUEBA Y SUS ACTIVOS
+INSERT INTO ESTADO_CLIENTE VALUES (1, 'Activo');
+INSERT INTO CLIENTE VALUES (324234, '19876543-2', 'Juan', 'Perez', 'Gonzalez', 'juan@utem.cl', 1);
+
+INSERT INTO DIRECCION (id_cliente, tipo_direccion, calle, nom_comuna) VALUES 
+(324234, 'installation Address', 'Av. Macul 123', 'Macul'), 
+(324234, 'billing Address', 'Av. Macul 123', 'Macul');
+
+INSERT INTO ACTIVO_SERVICIO (id_cliente, id_servicio) VALUES (324234, 1), (324234, 5);
+INSERT INTO ACTIVO_EQUIPO (id_cliente, id_equipo) VALUES (324234, 3), (324234, 6);

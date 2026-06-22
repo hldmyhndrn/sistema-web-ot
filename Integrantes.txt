@@ -1,0 +1,7 @@
+Luciano Olivares: Parte #1 (Servicio GET: Listar cliente)
+
+Matías Tejo: Parte #2 (Servicio GET: Listar servicios)
+
+Fabian Rodríguez: Parte #3 (Servicio GET: Listar equipos)
+
+Julián Millar: Parte #4 (Servicio POST: Registrar oferta con validaciones)
